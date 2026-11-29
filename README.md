@@ -27,8 +27,6 @@ Stačí i samotný index.html. Pro funkční odkaz ke stažení balíčku přide
 
 ## Zdroj
 
-https://docs.google.com/spreadsheets/d/1bRkZGmQVvdvOZnwPe6JE4GGxJlTonJfar9hA_Ifcm-o/edit
-
 Výběr je určen efektivním pozadím #e0e0e0 v ICAO buňce. Hodnoty pocházejí přesně ze sloupců A (ICAO), B (výrobce), C (typ), D (WTC), E (APC), M (Cruise TAS) a O (Ceiling FL). Sloupce ROC a IAS se nepoužívají. Bombardier Aerospace (Canada) se ve filtru řadí pod Bombardier. Data jsou uložený snímek, nepřipojují se živě k tabulce.
 
 ## Vývoj
