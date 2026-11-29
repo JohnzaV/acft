@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191f">
+  <meta name="description" content="Trénink výkonností 130 běžných typů letadel. ICAO, WTC, APC, Cruise TAS a Ceiling FL.">
+  <title>Aircraft Lab · Trénink výkonností</title>
+  <style>:root{color-scheme:dark;--bg:#10191f;--surface:#17232b;--raised:#1c2b35;--line:#30414c;--muted:#9aadb9;--text:#f0f4f6;--accent:#b9f072;--cyan:#8ecbdf;--red:#ff9a94;--green:#b9f072;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.4}button,a,input,select,summary{outline-offset:5px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}button{border:0}a{color:var(--cyan)}svg{display:block}button svg{pointer-events:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.15rem,4.5vw,3.5rem);line-height:1.12;letter-spacing:-.045em;font-weight:650}h2{font-size:1.3rem;font-weight:600;letter-spacing:-.025em}h3{font-size:1rem}.mono{font-family:var(--mono)}.muted{color:var(--muted)}.eyebrow{font:500 .8rem var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.13em}.shell{max-width:1340px;padding:0 44px;margin:auto}.topbar{min-height:98px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;color:var(--text);background:none;padding:0;text-align:left;white-space:nowrap}.brand-icon{width:38px;height:38px;border:1px solid #4c626d;border-radius:10px;display:grid;place-items:center;color:var(--accent)}.brand-name{font-size:1.05rem;letter-spacing:.12em;font-weight:650}.brand-name span{color:var(--accent);font-weight:450}.brand-sub{font: .72rem var(--mono);letter-spacing:.1em;color:var(--muted);margin-top:2px}.nav{display:flex;gap:8px}.nav button{padding:10px 16px;border-radius:7px;background:none;color:var(--muted);font-size:.9rem}.nav button.active{background:var(--raised);color:var(--text)}.nav button:hover{color:var(--text)}.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:5px 10px;border-radius:5px;font: .78rem var(--mono);color:var(--muted)}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:44px 0 32px}.hero .eyebrow{margin-bottom:12px}.hero p{color:var(--muted);max-width:550px;margin-top:16px;font-size:1rem}.data-stamp{text-align:right;white-space:nowrap}.data-stamp strong{color:var(--accent);font:600 2.4rem var(--mono);display:block;line-height:1.1}.data-stamp span{color:var(--muted);font-size:.85rem}.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}.panel{border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden}.settings{padding:24px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.text-btn{color:var(--cyan);background:none;padding:0;font-size:.85rem}.text-btn:hover{text-decoration:underline}.section-label{display:flex;gap:8px;align-items:center;font-size:.875rem;font-weight:550;margin:0 0 12px}.category-list{display:grid;gap:8px;margin-bottom:24px}.category-option{display:flex;align-items:center;gap:10px;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:11px 12px;font-size:.88rem;transition:background .15s,border-color .15s}.category-option:has(input:checked){border-color:#53684a;background:#223227}.category-option input{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}.category-option span:last-child{margin-left:auto;color:var(--muted);font:.8rem var(--mono)}.settings select{width:100%;padding:12px 36px 12px 12px;border:1px solid var(--line);background-color:var(--bg);color:var(--text);border-radius:7px;font-size:.88rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%239aadb9' stroke-width='2'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}.settings .select-block{margin-bottom:23px}.selection-count{display:flex;align-items:baseline;gap:8px;padding-top:20px;margin-top:4px;border-top:1px solid var(--line)}.selection-count strong{font:600 2rem var(--mono);color:var(--accent)}.selection-count span{color:var(--muted);font-size:.88rem}.primary,.secondary,.danger-btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:46px;padding:12px 20px;border-radius:7px;font-size:.9rem;font-weight:600;transition:filter .15s,background .15s}.primary{color:#152316;background:var(--accent)}.primary:hover{filter:brightness(1.08)}.secondary{color:var(--text);background:var(--raised);border:1px solid var(--line)}.secondary:hover{background:#263944}.danger-btn{border:1px solid #633d3c;color:var(--red);background:transparent}.full{width:100%}.settings .primary{margin-top:14px}.helper{font-size:.8rem;color:var(--muted);margin-top:12px;line-height:1.6}.stage{padding:32px;min-height:578px;display:flex;flex-direction:column;position:relative}.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.runway{position:relative;display:flex;align-items:center;justify-content:center;height:195px;margin:12px -8px;background:radial-gradient(ellipse at center,#253b3f66,transparent 65%);overflow:hidden}.runway::before,.runway::after{content:"";position:absolute;left:50%;top:50%;width:250px;height:250px;border:1px solid #38525277;border-radius:50%;transform:translate(-50%,-50%)}.runway::after{width:140px;height:140px}.aircraft-mark{color:var(--accent);z-index:1;transform:rotate(-22deg)}.crosshair{position:absolute;background:#38525255}.crosshair.x{width:370px;height:1px}.crosshair.y{height:230px;width:1px}.ready-title{font-size:1.55rem;letter-spacing:-.025em;margin-bottom:8px}.ready-copy{max-width:520px;font-size:.95rem;color:var(--muted)}.field-preview{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:25px}.field-preview div{border:1px solid var(--line);border-radius:7px;padding:12px 10px}.field-preview b{display:block;font:.77rem var(--mono);font-weight:500;color:var(--muted)}.field-preview span{display:block;margin-top:7px;color:#627985;font:1.2rem var(--mono)}.stage-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:auto;padding-top:24px;font-size:.8rem;color:var(--muted)}kbd{border:1px solid #4a606d;border-bottom-width:2px;border-radius:4px;padding:1px 5px;font:.75rem var(--mono);color:#d0dce3;background:#20313b}.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0;color:var(--muted);font-size:.76rem;flex-wrap:wrap}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer button{background:none;color:var(--muted);font-size:.76rem;padding:0}.footer button:hover{color:var(--text)}.resume{border:1px solid #526d43;border-radius:8px;background:#253529;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;font-size:.9rem}.resume span{color:var(--muted);font-size:.82rem}.resume-actions{display:flex;gap:10px;align-items:center}.session-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;margin-top:34px}.question-card{padding:32px}.question-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.progress-track{height:4px;border-radius:4px;background:#2b3e48;overflow:hidden}.progress-fill{height:100%;background:var(--accent);transition:width .2s}.question-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:32px}.question-title{font-size:clamp(1.9rem,4vw,3.1rem);margin:15px 0 9px;overflow-wrap:anywhere}.question-instruction{color:var(--muted);font-size:.9rem}.answer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:30px}.answer-field{grid-column:span 2;min-width:0}.answer-field:nth-child(4),.answer-field:nth-child(5){grid-column:span 3}.answer-label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:9px;font-size:.9rem}.answer-label small{color:var(--muted);font-size:.76rem}.input-wrap{position:relative}.answer-field input{width:100%;border:1px solid #4c616e;border-radius:8px;color:var(--text);background:#101b22;min-height:60px;padding:12px 15px;font:500 1.4rem var(--mono);text-transform:uppercase;caret-color:var(--accent);transition:border-color .15s}.answer-field input::placeholder{font:.85rem var(--mono);color:#6f8796;text-transform:none}.answer-field input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 2px #8ecbdf33}.answer-field input:disabled{opacity:1;-webkit-text-fill-color:currentColor}.answer-field .field-result{margin-top:8px;font-size:.8rem;line-height:1.5;min-height:20px}.answer-field.good input{border-color:#769c53;color:var(--green);background:#1d2b21}.answer-field.bad input{border-color:#e68580;color:var(--red);background:#332427}.answer-field.bad .field-result{color:var(--red)}.answer-field.good .field-result{color:var(--green)}.input-status{position:absolute;right:14px;top:16px;font-size:1.15rem;font-weight:650}.good .input-status{color:var(--green)}.bad .input-status{color:var(--red)}.question-actions{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:24px;margin-top:28px}.feedback{font-size:.9rem;color:var(--muted)}.feedback strong{color:var(--text)}.feedback.perfect strong{color:var(--green)}.feedback.error strong{color:var(--red)}.session-side{padding:24px}.session-side .eyebrow{font-size:.72rem}.live-score{font:500 3.3rem/1.2 var(--mono);color:var(--accent);margin:16px 0 3px}.session-side>p{color:var(--muted);font-size:.83rem}.side-divider{border-top:1px solid var(--line);margin:24px 0}.live-facts{display:grid;gap:18px}.live-fact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}.live-fact strong{color:var(--text);font:500 .92rem var(--mono)}.side-note{font-size:.78rem;line-height:1.7;color:var(--muted)}.session-finish{display:block;width:100%;margin-top:20px;font-size:.83rem;color:var(--muted);background:none;padding:9px}.session-finish:hover{color:var(--text)}.back-link{background:none;color:var(--muted);font-size:.85rem;padding:0;display:inline-flex;align-items:center;gap:8px}.summary-hero{padding:38px 0 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.summary-hero h1{margin-top:12px}.summary-score{font:500 clamp(3rem,6vw,5rem)/1 var(--mono);color:var(--accent);white-space:nowrap}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat-card{padding:20px}.stat-card .stat-value{font:500 1.7rem var(--mono);margin-bottom:6px}.stat-card .stat-label{font-size:.83rem;color:var(--muted)}.summary-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.summary-panel{padding:24px}.bar-rows{display:grid;gap:20px;margin-top:24px}.bar-row-head{display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:8px}.bar-row-head span:last-child{color:var(--muted);font-family:var(--mono)}.bar{height:6px;border-radius:5px;background:#2c3d47;overflow:hidden}.bar span{display:block;height:100%;background:var(--cyan)}.bar.weak span{background:var(--red)}.debrief-note{color:var(--muted);font-size:.9rem;line-height:1.8;margin-top:20px}.debrief-highlight{color:var(--text);font-weight:600}.summary-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.mistakes-section{margin-top:28px}.mistakes-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.mistake-list{display:grid;gap:10px}.mistake{padding:17px 20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.mistake summary{cursor:pointer;display:flex;justify-content:space-between;gap:16px;list-style:none;align-items:center}.mistake summary::-webkit-details-marker{display:none}.mistake summary strong{font-size:.9rem;font-weight:500}.mistake summary span{font:.78rem var(--mono);color:var(--red);white-space:nowrap}.mistake summary span::after{content:' +';padding-left:8px}.mistake[open] summary span::after{content:' −'}.mistake table{width:100%;border-collapse:collapse;margin-top:15px;font-size:.85rem}.mistake th{text-align:left;color:var(--muted);font-weight:400;font-size:.76rem;padding:10px 0;border-bottom:1px solid var(--line)}.mistake td{padding:9px 0;border-bottom:1px solid #30414c88}.mistake td:nth-child(2){color:var(--red);font-family:var(--mono)}.mistake td:last-child{color:var(--green);font-family:var(--mono)}.history-header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px;margin-top:30px}.history-list{display:grid;gap:10px;margin-top:16px}.history-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);padding:18px 20px;border-radius:8px;text-align:left;color:var(--text);width:100%}.history-row:hover{border-color:#6b8491}.history-row strong{font-size:.9rem;font-weight:500}.history-row small{display:block;color:var(--muted);font-size:.78rem;margin-top:5px}.history-row .history-score{font:500 1.45rem var(--mono);color:var(--accent)}.history-empty{padding:55px 24px;text-align:center;color:var(--muted)}.history-empty h2{color:var(--text);margin-bottom:10px}.notice{background:#263b30;border:1px solid #547043;color:#d1edbb;padding:13px 18px;margin-top:20px;border-radius:7px;font-size:.85rem}.warning{color:var(--red)}.dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:28px;max-width:500px;width:calc(100% - 40px)}.dialog::backdrop{background:#061015cc;backdrop-filter:blur(4px)}.dialog h2{margin-bottom:14px}.dialog p{color:var(--muted);font-size:.9rem;line-height:1.7}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.screen-reader{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}.welcome-field-note{font-size:.8rem;color:var(--muted);margin-top:18px}.empty-selection{font-size:.8rem;color:var(--red);margin-top:12px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#dbe9de;color:#102017;border-radius:7px;padding:12px 20px;font-size:.9rem;z-index:100;box-shadow:0 8px 35px #0005;max-width:calc(100% - 32px)}.mobile-start{display:none}.source-dialog p+p{margin-top:12px}.source-dialog a{overflow-wrap:anywhere}.question-count{font:.84rem var(--mono);color:var(--muted)}.question-count strong{color:var(--text)}.question-time{font:.85rem var(--mono);color:var(--muted)}
+@media(min-width:1100px){.answer-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:1000px){.shell{padding:0 26px}.workspace{grid-template-columns:285px minmax(0,1fr);gap:18px}.settings{padding:20px}.stage{padding:24px}.field-preview{grid-template-columns:repeat(3,1fr)}.session-layout{grid-template-columns:minmax(0,1fr) 220px;gap:18px}.question-card{padding:26px}.answer-grid{gap:13px}.answer-field{grid-column:span 3}.answer-field:last-child{grid-column:span 6}.answer-label small{font-size:.7rem}.stage{min-height:610px}.brand-sub{display:none}.data-stamp{display:none}}
+@media(max-width:740px){.shell{padding:0 20px}.topbar{min-height:80px;gap:12px}.brand-icon{width:32px;height:32px;border-radius:8px}.brand-name{font-size:.85rem;letter-spacing:.07em}.brand{gap:9px}.nav{gap:1px}.nav button{padding:8px 10px;font-size:.8rem}.hero{padding:30px 0 24px}.hero p{font-size:.92rem}.workspace{grid-template-columns:1fr;gap:18px}.settings{padding:22px}.category-list{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.category-option{font-size:.8rem;padding:10px 9px;gap:7px}.category-option input{width:14px;height:14px}.settings .select-block{margin-bottom:18px}.settings .selection-count{padding-top:15px}.stage{min-height:unset;padding:23px}.runway{height:155px}.ready-title{font-size:1.35rem}.field-preview{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:20px}.field-preview div{padding:9px 6px}.field-preview b{font-size:.64rem}.field-preview span{font-size:.95rem}.stage-bottom{margin-top:3px;flex-wrap:wrap}.stage-bottom .keyboard-hint{display:none}.session-layout{grid-template-columns:1fr;margin-top:22px;gap:16px}.question-card{padding:22px}.question-top{margin-bottom:20px}.question-meta{margin-top:25px}.question-title{font-size:2rem}.answer-grid{margin-top:24px;gap:16px 12px}.answer-field{grid-column:span 2}.answer-field:last-child{grid-column:span 3}.answer-field:nth-child(4){grid-column:span 3}.answer-label{display:block;font-size:.85rem}.answer-label small{display:block;font-size:.66rem;margin-top:2px;white-space:nowrap}.answer-field input{min-height:55px;padding:11px;font-size:1.2rem}.answer-field input::placeholder{font-size:.66rem}.input-status{right:8px;top:15px}.answer-field input:disabled{padding-right:26px}.question-actions{align-items:flex-start;flex-direction:column;gap:15px;margin-top:24px;padding-top:20px}.question-actions .primary{width:100%}.feedback{font-size:.85rem}.session-side{display:grid;grid-template-columns:1fr 1fr;padding:20px;gap:4px 20px}.session-side>.eyebrow{grid-column:1}.session-side .live-score{grid-column:1;margin:2px 0;font-size:2.4rem}.session-side>p{grid-column:1}.session-side .side-divider{display:none}.session-side .live-facts{grid-column:2;grid-row:1/4;gap:10px}.session-side .side-note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:15px;font-size:.75rem}.session-finish{grid-column:1/-1;margin:4px 0 0}.summary-hero{padding:28px 0 24px;align-items:center}.summary-hero h1{font-size:2rem}.summary-score{font-size:3rem}.stat-grid{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:17px}.stat-card .stat-value{font-size:1.45rem}.stat-card .stat-label{font-size:.76rem}.summary-panels{grid-template-columns:1fr;gap:16px;margin-top:16px}.summary-panel{padding:22px}.summary-buttons .primary,.summary-buttons .secondary{width:100%}.history-header h2{font-size:1.1rem}.history-row{padding:16px}.footer{padding:25px 0;font-size:.7rem}.resume{align-items:flex-start;flex-direction:column}.resume-actions{width:100%;justify-content:flex-end}.dialog{padding:23px}.history-header .text-btn{font-size:.78rem}.mistake summary strong{font-size:.83rem}.mistake{padding:15px}.question-top .back-link{font-size:.8rem}.mistakes-header{align-items:flex-start}.mistakes-header .badge{font-size:.7rem}.history-row .history-score{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+.brand-name,.brand-sub{display:block}
+
+.live-fact strong{white-space:nowrap}
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>Pro spuštění Aircraft Lab povol JavaScript v prohlížeči.</noscript>
+  <script id="aircraft-data" type="application/json">{"title": "AIRCRAFT", "url": "https://docs.google.com/spreadsheets/d/1bRkZGmQVvdvOZnwPe6JE4GGxJlTonJfar9hA_Ifcm-o/edit", "extractedOn": "2026-11-29", "selection": "ICAO cells with effective background #e0e0e0", "fields": {"id": "A (ICAO)", "manufacturer": "B (Výrobce)", "type": "C (Typ)", "wtc": "D (WTC)", "apc": "E (APC)", "tas": "M (CRUISE TAS)", "ceiling": "O (Ceiling FL)"}, "records": [{"id": "A20N", "manufacturer": "Airbus", "type": "A-320 neo", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "390", "sourceRow": 5}, {"id": "A21N", "manufacturer": "Airbus", "type": "A321neo", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "390", "sourceRow": 6}, {"id": "A306", "manufacturer": "Airbus", "type": "A-300-600", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "470", "ceiling": "370", "sourceRow": 7}, {"id": "A30B", "manufacturer": "Airbus", "type": "A-300", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "470", "ceiling": "350", "sourceRow": 8}, {"id": "A310", "manufacturer": "Airbus", "type": "A-310-200/300", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "480", "ceiling": "400", "sourceRow": 9}, {"id": "A318", "manufacturer": "Airbus", "type": "A318", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "460", "ceiling": "390", "sourceRow": 10}, {"id": "A319", "manufacturer": "Airbus", "type": "A-319", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "390", "sourceRow": 11}, {"id": "A320", "manufacturer": "Airbus", "type": "A-320", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "390", "sourceRow": 12}, {"id": "A321", "manufacturer": "Airbus", "type": "A-321", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "410", "sourceRow": 13}, {"id": "A332", "manufacturer": "Airbus", "type": "A-330-200 Prestige", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "470", "ceiling": "410", "sourceRow": 14}, {"id": "A333", "manufacturer": "Airbus", "type": "A330-300", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "475", "ceiling": "410", "sourceRow": 15}, {"id": "A339", "manufacturer": "Airbus", "type": "A330-900", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "475", "ceiling": "410", "sourceRow": 17}, {"id": "A343", "manufacturer": "Airbus", "type": "A340-300", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "490", "ceiling": "410", "sourceRow": 19}, {"id": "A346", "manufacturer": "Airbus", "type": "A340-600", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "480", "ceiling": "410", "sourceRow": 21}, {"id": "A359", "manufacturer": "Airbus", "type": "A-350-900", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "490", "ceiling": "430", "sourceRow": 22}, {"id": "A35K", "manufacturer": "Airbus", "type": "A-350-1000 XWB Prestige", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "490", "ceiling": "410", "sourceRow": 23}, {"id": "A388", "manufacturer": "Airbus", "type": "A-380-800", "category": "Airliners", "wtc": "J", "apc": "C", "tas": "520", "ceiling": "430", "sourceRow": 24}, {"id": "BCS1", "manufacturer": "Airbus", "type": "Airbus A220-100", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "445", "ceiling": "410", "sourceRow": 26}, {"id": "BCS3", "manufacturer": "Airbus", "type": "AIRBUS A-220-300", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "445", "ceiling": "410", "sourceRow": 27}, {"id": "AT43", "manufacturer": "ATR", "type": "ALENIA ATR-42-300/320", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "255", "ceiling": "250", "sourceRow": 28}, {"id": "AT45", "manufacturer": "ATR", "type": "ALENIA ATR-42-500", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "300", "ceiling": "260", "sourceRow": 30}, {"id": "AT72", "manufacturer": "ATR", "type": "ALENIA ATR-72", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "275", "ceiling": "250", "sourceRow": 31}, {"id": "AT75", "manufacturer": "ATR", "type": "ATR-72-212A (500)", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "280", "ceiling": "250", "sourceRow": 32}, {"id": "B38M", "manufacturer": "Boeing", "type": "BOEING 737 MAX 8", "category": "Airliners", "wtc": "M", "apc": "D", "tas": "453", "ceiling": "410", "sourceRow": 34}, {"id": "B39M", "manufacturer": "Boeing", "type": "BOEING 737 MAX 9", "category": "Airliners", "wtc": "M", "apc": "D", "tas": "453", "ceiling": "410", "sourceRow": 35}, {"id": "B733", "manufacturer": "Boeing", "type": "737-300", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "429", "ceiling": "370", "sourceRow": 44}, {"id": "B734", "manufacturer": "Boeing", "type": "737-400", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "430", "ceiling": "370", "sourceRow": 45}, {"id": "B735", "manufacturer": "Boeing", "type": "737-500", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "430", "ceiling": "370", "sourceRow": 46}, {"id": "B737", "manufacturer": "Boeing", "type": "737-700", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "460", "ceiling": "410", "sourceRow": 48}, {"id": "B738", "manufacturer": "Boeing", "type": "737-800", "category": "Airliners", "wtc": "M", "apc": "D", "tas": "460", "ceiling": "410", "sourceRow": 49}, {"id": "B739", "manufacturer": "Boeing", "type": "737-900", "category": "Airliners", "wtc": "M", "apc": "D", "tas": "460", "ceiling": "410", "sourceRow": 50}, {"id": "B744", "manufacturer": "Boeing", "type": "747-400", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "510", "ceiling": "450", "sourceRow": 54}, {"id": "B748", "manufacturer": "Boeing", "type": "747-8", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "510", "ceiling": "430", "sourceRow": 55}, {"id": "B752", "manufacturer": "Boeing", "type": "757-200", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "470", "ceiling": "420", "sourceRow": 59}, {"id": "B753", "manufacturer": "Boeing", "type": "757-300", "category": "Airliners", "wtc": "M", "apc": "D", "tas": "490", "ceiling": "410", "sourceRow": 60}, {"id": "B762", "manufacturer": "Boeing", "type": "767-200ER", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "470", "ceiling": "450", "sourceRow": 61}, {"id": "B763", "manufacturer": "Boeing", "type": "767-300ER", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "460", "ceiling": "450", "sourceRow": 62}, {"id": "B772", "manufacturer": "Boeing", "type": "777-200", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "480", "ceiling": "430", "sourceRow": 64}, {"id": "B773", "manufacturer": "Boeing", "type": "777-300", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "490", "ceiling": "430", "sourceRow": 65}, {"id": "B77L", "manufacturer": "Boeing", "type": "777-200LR", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "490", "ceiling": "431", "sourceRow": 66}, {"id": "B77W", "manufacturer": "Boeing", "type": "777-300ER", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "490", "ceiling": "430", "sourceRow": 67}, {"id": "B788", "manufacturer": "Boeing", "type": "787-8 BBJ", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "470", "ceiling": "430", "sourceRow": 68}, {"id": "B789", "manufacturer": "Boeing", "type": "787-9 Dreamliner", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "490", "ceiling": "430", "sourceRow": 69}, {"id": "B78X", "manufacturer": "Boeing", "type": "787-10 Dreamliner", "category": "Airliners", "wtc": "H", "apc": "C", "tas": "488", "ceiling": "410", "sourceRow": 70}, {"id": "CRJ2", "manufacturer": "Bombardier", "type": "CANADAIR RJ-200 Regional Jet", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "420", "ceiling": "410", "sourceRow": 73}, {"id": "CRJ7", "manufacturer": "Bombardier", "type": "CANADAIR RJ-700 Regional Jet", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "442", "ceiling": "410", "sourceRow": 74}, {"id": "CRJ9", "manufacturer": "Bombardier", "type": "CL-600 Challenger 890", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "410", "sourceRow": 75}, {"id": "CRJX", "manufacturer": "Bombardier", "type": "CRJ 1000", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "440", "ceiling": "410", "sourceRow": 76}, {"id": "DH8A", "manufacturer": "Bombardier", "type": "CC-142", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "250", "ceiling": "250", "sourceRow": 77}, {"id": "DH8C", "manufacturer": "Bombardier", "type": "Dash 8 Q300", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "250", "ceiling": "250", "sourceRow": 78}, {"id": "DH8D", "manufacturer": "Bombardier", "type": "Dash 8 Q400", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "360", "ceiling": "250", "sourceRow": 79}, {"id": "E120", "manufacturer": "Embraer", "type": "Brasilia", "category": "Airliners", "wtc": "M", "apc": "B", "tas": "290", "ceiling": "290", "sourceRow": 81}, {"id": "E135", "manufacturer": "Embraer", "type": "EMBRAER ERJ-135", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "320", "ceiling": "370", "sourceRow": 82}, {"id": "E145", "manufacturer": "Embraer", "type": "EMB-145", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "440", "ceiling": "370", "sourceRow": 83}, {"id": "E170", "manufacturer": "Embraer", "type": "Embraer 170", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "460", "ceiling": "410", "sourceRow": 84}, {"id": "E190", "manufacturer": "Embraer", "type": "Embraer 190", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "460", "ceiling": "410", "sourceRow": 85}, {"id": "E195", "manufacturer": "Embraer", "type": "195", "category": "Airliners", "wtc": "M", "apc": "C", "tas": "447", "ceiling": "410", "sourceRow": 86}, {"id": "MD11", "manufacturer": "McDonnell Douglas", "type": "MD-11", "category": "Airliners", "wtc": "H", "apc": "D", "tas": "500", "ceiling": "410", "sourceRow": 87}, {"id": "CL30", "manufacturer": "Bombardier", "type": "BD-100 Challenger 300", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "470", "ceiling": "450", "sourceRow": 4}, {"id": "CL35", "manufacturer": "Bombardier", "type": "BD-100 Challenger 350", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "455", "ceiling": "450", "sourceRow": 5}, {"id": "CL60", "manufacturer": "Bombardier", "type": "Canadair Challenger", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "460", "ceiling": "410", "sourceRow": 6}, {"id": "GL5T", "manufacturer": "Bombardier", "type": "BD-700 Global 5000", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "485", "ceiling": "510", "sourceRow": 7}, {"id": "GLEX", "manufacturer": "Bombardier", "type": "BD-700 Global Express", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "490", "ceiling": "510", "sourceRow": 8}, {"id": "LJ40", "manufacturer": "Bombardier Aerospace (Canada)", "type": "Learjet 40", "category": "Business jets", "wtc": "M", "apc": "B", "tas": "450", "ceiling": "510", "sourceRow": 9}, {"id": "C25A", "manufacturer": "Cessna", "type": "525A Citation CJ2", "category": "Business jets", "wtc": "L", "apc": "B", "tas": "418", "ceiling": "410", "sourceRow": 10}, {"id": "C25B", "manufacturer": "Cessna", "type": "525B Citation CJ3", "category": "Business jets", "wtc": "L", "apc": "B", "tas": "415", "ceiling": "450", "sourceRow": 11}, {"id": "C25C", "manufacturer": "Cessna", "type": "525C Citation CJ4", "category": "Business jets", "wtc": "M", "apc": "B", "tas": "450", "ceiling": "450", "sourceRow": 12}, {"id": "C25M", "manufacturer": "Cessna", "type": "525 Citation M2", "category": "Business jets", "wtc": "L", "apc": "B", "tas": "400", "ceiling": "410", "sourceRow": 13}, {"id": "C525", "manufacturer": "Cessna", "type": "525 CitationJet, Citation CJ1", "category": "Business jets", "wtc": "L", "apc": "B", "tas": "370", "ceiling": "410", "sourceRow": 14}, {"id": "C550", "manufacturer": "Cessna", "type": "550 Citation 2", "category": "Business jets", "wtc": "L", "apc": "B", "tas": "360", "ceiling": "430", "sourceRow": 15}, {"id": "C560", "manufacturer": "Cessna", "type": "560 Citation 5 Ultra Encore", "category": "Business jets", "wtc": "M", "apc": "B", "tas": "430", "ceiling": "450", "sourceRow": 16}, {"id": "C56X", "manufacturer": "Cessna", "type": "560XL Citation Excel", "category": "Business jets", "wtc": "M", "apc": "B", "tas": "430", "ceiling": "450", "sourceRow": 17}, {"id": "C650", "manufacturer": "Cessna", "type": "650 Citation 3/6/7", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "470", "ceiling": "510", "sourceRow": 18}, {"id": "C680", "manufacturer": "Cessna", "type": "Citation Sovereign", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "460", "ceiling": "470", "sourceRow": 19}, {"id": "C750", "manufacturer": "Cessna", "type": "750 Citation 10", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "550", "ceiling": "510", "sourceRow": 20}, {"id": "E50P", "manufacturer": "Embraer", "type": "Embraer 500 Phenom 100", "category": "Business jets", "wtc": "L", "apc": "B", "tas": "370", "ceiling": "410", "sourceRow": 21}, {"id": "E55P", "manufacturer": "Embraer", "type": "Embraer 505 Phenom 300", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "450", "sourceRow": 22}, {"id": "LJ31", "manufacturer": "Learjet", "type": "31 (LEARJET)", "category": "Business jets", "wtc": "M", "apc": "B", "tas": "450", "ceiling": "510", "sourceRow": 24}, {"id": "LJ35", "manufacturer": "Learjet", "type": "35,36 (LEARJET)", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "440", "ceiling": "410", "sourceRow": 25}, {"id": "LJ45", "manufacturer": "Learjet", "type": "45 (LEARJET)", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "450", "ceiling": "450", "sourceRow": 26}, {"id": "LJ55", "manufacturer": "Learjet", "type": "55 (LEARJET)", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "400", "ceiling": "510", "sourceRow": 27}, {"id": "LJ60", "manufacturer": "Learjet", "type": "60 (LEARJET)", "category": "Business jets", "wtc": "M", "apc": "C", "tas": "455", "ceiling": "510", "sourceRow": 28}, {"id": "CL2T", "manufacturer": "Bombardier", "type": "CANADAIR CL-415 SuperScooper", "category": "General aviation", "wtc": "M", "apc": "B", "tas": "180", "ceiling": "180", "sourceRow": 5}, {"id": "C150", "manufacturer": "Cessna", "type": "150,A150,Commuter,Aerobat", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "100", "ceiling": "140", "sourceRow": 7}, {"id": "C152", "manufacturer": "Cessna", "type": "152,A152,Aerobat", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "100", "ceiling": "147", "sourceRow": 8}, {"id": "C172", "manufacturer": "Cessna", "type": "172 Skyhawk", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "115", "ceiling": "130", "sourceRow": 9}, {"id": "C177", "manufacturer": "Cessna", "type": "177,Cardinal", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "115", "ceiling": "120", "sourceRow": 10}, {"id": "C182", "manufacturer": "Cessna", "type": "182,Skylane", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "140", "ceiling": "180", "sourceRow": 11}, {"id": "C206", "manufacturer": "Cessna", "type": "206", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "140", "ceiling": "170", "sourceRow": 12}, {"id": "C207", "manufacturer": "Cessna", "type": "207 (Turbo)Skywagon 207", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "150", "ceiling": "200", "sourceRow": 13}, {"id": "C208", "manufacturer": "Cessna", "type": "208 Caravan 1,(Super)Cargomaster", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "160", "ceiling": "260", "sourceRow": 14}, {"id": "C210", "manufacturer": "Cessna", "type": "210 Centurion", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "170", "ceiling": "270", "sourceRow": 15}, {"id": "C303", "manufacturer": "Cessna", "type": "AVIONES COLOMBIA T303", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "180", "ceiling": "250", "sourceRow": 16}, {"id": "C310", "manufacturer": "Cessna", "type": "310,T310 (U-3,L-27)", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "175", "ceiling": "200", "sourceRow": 17}, {"id": "C340", "manufacturer": "Cessna", "type": "340 (CESSNA)", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "210", "ceiling": "265", "sourceRow": 19}, {"id": "C402", "manufacturer": "Cessna", "type": "401,402,Utililiner,Businessliner", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "230", "ceiling": "270", "sourceRow": 20}, {"id": "C404", "manufacturer": "Cessna", "type": "404 Titan", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "220", "ceiling": "260", "sourceRow": 21}, {"id": "C414", "manufacturer": "Cessna", "type": "414,Chancellor", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "230", "ceiling": "310", "sourceRow": 22}, {"id": "C421", "manufacturer": "Cessna", "type": "421,Executive Commuter", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "200", "ceiling": "310", "sourceRow": 23}, {"id": "C425", "manufacturer": "Cessna", "type": "425 Corsair,Conquest 1", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "240", "ceiling": "310", "sourceRow": 24}, {"id": "C82R", "manufacturer": "Cessna", "type": "AVIONES COLOMBIA R182", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "140", "ceiling": "180", "sourceRow": 26}, {"id": "E121", "manufacturer": "Embraer", "type": "EC-9", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "235", "ceiling": "260", "sourceRow": 27}, {"id": "PC12", "manufacturer": "Pilatus", "type": "PC-12, Eagle", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "270", "ceiling": "300", "sourceRow": 28}, {"id": "PC6T", "manufacturer": "Pilatus", "type": "PC-6A/B/C Turbo-Porter", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "130", "ceiling": "250", "sourceRow": 29}, {"id": "P28A", "manufacturer": "Piper", "type": "PA-28-140/150/151 Archer,Cadet", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "110", "ceiling": "120", "sourceRow": 31}, {"id": "P28R", "manufacturer": "Piper", "type": "PA-28R-180 Cherokee Arrow", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "140", "ceiling": "120", "sourceRow": 32}, {"id": "P28T", "manufacturer": "Piper", "type": "PA-28RT Arrow 4,Turbo Arrow 4", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "160", "ceiling": "200", "sourceRow": 33}, {"id": "P32R", "manufacturer": "Piper", "type": "PA-32R Cherokee Lance,Lance", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "160", "ceiling": "200", "sourceRow": 34}, {"id": "P46T", "manufacturer": "Piper", "type": "PA-46T Malibu Meridian", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "220", "ceiling": "300", "sourceRow": 35}, {"id": "PA18", "manufacturer": "Piper", "type": "PA-18 Super Cub (L-18C,L-21,U-7)", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "100", "ceiling": "190", "sourceRow": 36}, {"id": "PA31", "manufacturer": "Piper", "type": "PA-31 Navajo,Navajo Chieftain,Chieftain", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "210", "ceiling": "240", "sourceRow": 38}, {"id": "PA32", "manufacturer": "Piper", "type": "PA-32 Cherokee Six,Saratoga", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "150", "ceiling": "160", "sourceRow": 39}, {"id": "PA34", "manufacturer": "Piper", "type": "PA-34 Seneca", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "160", "ceiling": "190", "sourceRow": 40}, {"id": "PA38", "manufacturer": "Piper", "type": "PA-38 Tomahawk", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "95", "ceiling": "110", "sourceRow": 41}, {"id": "PA44", "manufacturer": "Piper", "type": "PA-44 Seminole,Turbo Seminole", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "160", "ceiling": "180", "sourceRow": 42}, {"id": "PA46", "manufacturer": "Piper", "type": "PA-46 Malibu,Malibu Mirage", "category": "General aviation", "wtc": "L", "apc": "A", "tas": "200", "ceiling": "250", "sourceRow": 43}, {"id": "PAY2", "manufacturer": "Piper", "type": "PA-31T-620/T2-620 Cheyenne 2", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "215", "ceiling": "290", "sourceRow": 44}, {"id": "PAY3", "manufacturer": "Piper", "type": "PA-42-720 Cheyenne 3", "category": "General aviation", "wtc": "L", "apc": "B", "tas": "280", "ceiling": "350", "sourceRow": 45}, {"id": "A400", "manufacturer": "Airbus", "type": "A-400M Atlas", "category": "Military", "wtc": "H", "apc": "C", "tas": "422", "ceiling": "400", "sourceRow": 4}, {"id": "B52", "manufacturer": "Boeing", "type": "B-52 Stratofortress", "category": "Military", "wtc": "H", "apc": "E", "tas": "415", "ceiling": "470", "sourceRow": 5}, {"id": "C17", "manufacturer": "Boeing", "type": "BOEING C-17 Globemaster 3", "category": "Military", "wtc": "H", "apc": "B", "tas": "460", "ceiling": "450", "sourceRow": 7}, {"id": "E3TF", "manufacturer": "Boeing", "type": "AWACS", "category": "Military", "wtc": "H", "apc": "D", "tas": "420", "ceiling": "290", "sourceRow": 9}, {"id": "F18", "manufacturer": "Boeing", "type": "F/A-18 Hornet, Super Hornet", "category": "Military", "wtc": "M", "apc": "C", "tas": "495", "ceiling": "500", "sourceRow": 10}, {"id": "K35R", "manufacturer": "Boeing", "type": "BOEING KC-135R/T Stratotanker (CFM56)", "category": "Military", "wtc": "H", "apc": "C", "tas": "440", "ceiling": "500", "sourceRow": 12}, {"id": "R135", "manufacturer": "Boeing", "type": "RC-135", "category": "Military", "wtc": "H", "apc": "D", "tas": "480", "ceiling": "500", "sourceRow": 13}, {"id": "H47", "manufacturer": "Boeing Helicopters (United States)", "type": "Chinook CH-47F", "category": "Military", "wtc": "M", "apc": "A", "tas": "130", "ceiling": "200", "sourceRow": 14}, {"id": "H64", "manufacturer": "Boeing Helicopters (United States)", "type": "AH-64 Apache Longbow", "category": "Military", "wtc": "M", "apc": "A", "tas": "145", "ceiling": "210", "sourceRow": 15}, {"id": "HAWK", "manufacturer": "British Aerospace", "type": "BOEING T-45 Goshawk", "category": "Military", "wtc": "M", "apc": "C", "tas": "420", "ceiling": "500", "sourceRow": 17}, {"id": "PC7", "manufacturer": "Pilatus", "type": "PC-7 Turbo Trainer (AT-92,Astra)", "category": "Military", "wtc": "L", "apc": "A", "tas": "230", "ceiling": "250", "sourceRow": 21}, {"id": "PC9", "manufacturer": "Pilatus", "type": "PC-9", "category": "Military", "wtc": "L", "apc": "A", "tas": "300", "ceiling": "380", "sourceRow": 22}]}</script>
+  <script>(function (root) {
+  'use strict';
+  const FIELDS = [
+    { key: 'id', label: 'ICAO', unit: 'designátor typu', placeholder: 'např. C172', kind: 'code' },
+    { key: 'wtc', label: 'WTC', unit: 'wake turbulence', placeholder: 'L / M / H / J', kind: 'code' },
+    { key: 'apc', label: 'APC', unit: 'approach category', placeholder: 'A / B / C / D / E', kind: 'code' },
+    { key: 'tas', label: 'Cruise TAS', unit: 'kt', placeholder: 'např. 115', kind: 'number' },
+    { key: 'ceiling', label: 'Ceiling', unit: 'FL', placeholder: 'např. 130', kind: 'number' }
+  ];
+  const CATEGORIES = ['Airliners', 'Business jets', 'General aviation', 'Military'];
+  function maker(record) {
+    return record.manufacturer === 'Bombardier Aerospace (Canada)' ? 'Bombardier'
+      : record.manufacturer.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  }
+  function normalize(key, value) {
+    const raw = String(value ?? '').trim().toUpperCase();
+    if (!raw) return '';
+    if (['id', 'wtc', 'apc'].includes(key)) return raw.replace(/\s/g, '');
+    let cleaned = raw.replace(/\s/g, '').replace(',', '.');
+    if (key === 'tas') cleaned = cleaned.replace(/(?:KNOTS?|KTS?|KN)$/, '');
+    if (key === 'ceiling') cleaned = cleaned.replace(/^FL/, '');
+    if (!/^\d+(?:\.0+)?$/.test(cleaned)) return null;
+    return Number(cleaned);
+  }
+  function grade(record, answers) {
+    return FIELDS.map(field => {
+      const raw = String(answers[field.key] ?? '');
+      const actual = normalize(field.key, raw);
+      const expected = normalize(field.key, record[field.key]);
+      return { key: field.key, label: field.label, raw, correct: actual !== '' && actual !== null && actual === expected,
+        expected: String(record[field.key]), blank: !raw.trim() };
+    });
+  }
+  function filterRecords(records, filters) {
+    return records.filter(record => filters.categories.includes(record.category)
+      && (!filters.manufacturer || maker(record) === filters.manufacturer));
+  }
+  function shuffle(records, random = Math.random) {
+    const shuffled = records.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+  function summarize(results) {
+    const fields = FIELDS.map(field => ({ key: field.key, label: field.label,
+      correct: results.reduce((sum, result) => sum + Number(result.fields.find(f => f.key === field.key)?.correct || false), 0),
+      total: results.length }));
+    const correct = fields.reduce((sum, field) => sum + field.correct, 0);
+    const total = results.length * FIELDS.length;
+    const durationMs = results.reduce((sum, result) => sum + (result.responseMs || 0), 0);
+    return { correct, total, accuracy: total ? Math.round(correct / total * 100) : 0,
+      perfect: results.filter(result => result.fields.every(f => f.correct)).length,
+      blanks: results.reduce((sum, result) => sum + result.fields.filter(f => f.blank).length, 0),
+      durationMs, meanMs: results.length ? durationMs / results.length : 0, fields };
+  }
+  const api = Object.freeze({ FIELDS, CATEGORIES, maker, normalize, grade, filterRecords, shuffle, summarize });
+  root.AircraftCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(globalThis);
+</script>
+  <script>(function () {
+  'use strict';
+  const { FIELDS, CATEGORIES, maker, grade, filterRecords, shuffle, summarize } = AircraftCore;
+  const SOURCE = JSON.parse(document.getElementById('aircraft-data').textContent);
+  const RECORDS = SOURCE.records;
+  const BY_ID = new Map(RECORDS.map(record => [record.id, record]));
+  const STORAGE = 'aircraftLab.v1';
+  const DEFAULT_SETTINGS = { categories: CATEGORIES.slice(), manufacturer: '', length: '20' };
+  const app = document.getElementById('app');
+  let state = { settings: { ...DEFAULT_SETTINGS }, history: [], session: null };
+  let screen = 'setup';
+  let summaryId = null;
+  let timerStarted = null;
+  let lastSubmit = -Infinity;
+  let storageFailed = false;
+  let toastHandle;
+  try {
+    const loaded = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+    if (loaded && typeof loaded === 'object') {
+      if (Array.isArray(loaded.settings?.categories)) {
+        state.settings = { ...DEFAULT_SETTINGS, ...loaded.settings,
+          categories: loaded.settings.categories.filter(c => CATEGORIES.includes(c)) };
+      }
+      if (Array.isArray(loaded.history)) state.history = loaded.history.filter(validSession).slice(0, 30);
+      if (validSession(loaded.session) && loaded.session.index < loaded.session.queue.length) {
+        state.session = loaded.session;
+      }
+    }
+  } catch (_) { /* A blocked store still permits a complete in-memory session. */ }
+
+  function validSession(session) {
+    return session && typeof session.id === 'string' && Array.isArray(session.results)
+      && Array.isArray(session.queue) && session.queue.length > 0 && session.queue.every(id => BY_ID.has(id))
+      && session.results.every(result => BY_ID.has(result.id) && Array.isArray(result.fields)
+        && result.fields.length === FIELDS.length && result.fields.every(f => FIELDS.some(k => k.key === f.key)))
+      && Number.isInteger(session.index) && session.index >= 0
+      && ['answering', 'checked'].includes(session.phase)
+      && typeof session.answers === 'object' && session.answers !== null;
+  }
+  function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function aircraftCount(count) { return `${count} ${count === 1 ? 'letadlo' : count >= 2 && count <= 4 ? 'letadla' : 'letadel'}`; }
+  function icon(name, size = 19) {
+    const paths = {
+      plane: '<path d="m12 3 2 7 6 4v2l-6-2v5l2 2v1l-4-1-4 1v-1l2-2v-5l-6 2v-2l6-4 2-7Z"/>',
+      play: '<path d="m9 5 10 7-10 7V5Z"/>',
+      sliders: '<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      chart: '<path d="M5 20V10m7 10V4m7 16v-8"/>',
+      reset: '<path d="M4 6v5h5m-5-1a8 8 0 1 1 1 8"/>',
+      download: '<path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/>'
+    };
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.plane}</svg>`;
+  }
+  function seconds(ms) { return `${(ms / 1000).toFixed(1).replace('.', ',')} s`; }
+  function duration(ms) {
+    const total = Math.round(ms / 1000);
+    return total >= 60 ? `${Math.floor(total / 60)} min ${String(total % 60).padStart(2, '0')} s` : `${total} s`;
+  }
+  function date(value) {
+    return new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
+  }
+  function clock(stop = false) {
+    if (timerStarted !== null && state.session) {
+      const now = performance.now();
+      state.session.elapsedMs = (state.session.elapsedMs || 0) + Math.max(0, now - timerStarted);
+      timerStarted = stop ? null : now;
+    } else if (stop) timerStarted = null;
+  }
+  function persist() {
+    clock();
+    try { localStorage.setItem(STORAGE, JSON.stringify(state)); }
+    catch (_) {
+      if (!storageFailed) toast('Prohlížeč neumožnil uložit historii. Aktuální test funguje dál.');
+      storageFailed = true;
+    }
+  }
+  function toast(message) {
+    clearTimeout(toastHandle);
+    document.getElementById('toast')?.remove();
+    const box = document.createElement('div');
+    box.id = 'toast'; box.role = 'status'; box.textContent = message;
+    document.body.appendChild(box);
+    toastHandle = setTimeout(() => box.remove(), 5000);
+  }
+  function footer() {
+    return `<footer class="footer"><span>130 vybraných typů · data z tvé tabulky · 29. 11. 2026</span>
+      <div class="footer-links"><button data-action="source">O datech a hodnocení</button>
+      <a href="Aircraft_Lab_GitHub_Pages_v1_0.zip" download>Stáhnout pro GitHub Pages</a></div></footer>`;
+  }
+  function header() {
+    const training = screen !== 'stats';
+    return `<header class="topbar"><button class="brand" data-action="setup" aria-label="Aircraft Lab, nastavení tréninku">
+      <span class="brand-icon">${icon('plane', 24)}</span><span><span class="brand-name">AIRCRAFT <span>LAB</span></span>
+      <span class="brand-sub">PERFORMANCE TRAINER</span></span></button>
+      <nav class="nav" aria-label="Hlavní navigace"><button class="${training ? 'active' : ''}" data-action="training" ${training ? 'aria-current="page"' : ''}>Trénink</button>
+      <button class="${!training ? 'active' : ''}" data-action="stats" ${!training ? 'aria-current="page"' : ''}>Statistiky</button></nav></header>`;
+  }
+  function currentPool() { return filterRecords(RECORDS, state.settings); }
+  function settingsLabel(settings) {
+    if (settings.retry) return 'Opakování chyb';
+    const cats = settings.categories?.length === CATEGORIES.length ? 'Kompletní mix' : settings.categories?.join(' + ') || 'Výběr';
+    return [cats, settings.manufacturer].filter(Boolean).join(' · ');
+  }
+  function setupView() {
+    const pool = currentPool();
+    const manufacturers = [...new Set(RECORDS.filter(r => state.settings.categories.includes(r.category)).map(maker))].sort((a, b) => a.localeCompare(b));
+    const session = state.session;
+    return `<section class="hero"><div><div class="eyebrow">TVŮJ PROSTOR PRO TRÉNINK</div><h1>Znáš je podle jména?</h1>
+      <p>Jeden typ letadla. Pět údajů. Procvič si výkonnosti<br class="desktop-break"> a zjisti, co už máš v hlavě.</p></div>
+      <div class="data-stamp"><strong>130</strong><span>běžných typů letadel</span></div></section>
+      ${session ? `<div class="resume"><div><strong>Máš rozpracovaný test</strong><br><span>${session.results.length} / ${session.queue.length} vyhodnocených letadel · ${esc(settingsLabel(session.settings))}</span></div>
+      <div class="resume-actions"><button class="text-btn" data-action="finish-draft">Ukončit test</button><button class="secondary" data-action="resume">Pokračovat</button></div></div>` : ''}
+      <div class="workspace"><aside class="panel settings" aria-label="Nastavení testu">
+      <div class="panel-title"><h2>Vyber si test</h2>${icon('sliders')}</div>
+      <div class="section-label">Kategorie <button class="text-btn" style="margin-left:auto" data-action="mix">Kompletní mix</button></div>
+      <div class="category-list">${CATEGORIES.map(category => `<label class="category-option"><input type="checkbox" name="category" value="${esc(category)}" ${state.settings.categories.includes(category) ? 'checked' : ''}>
+        <span>${esc(category)}</span><span>${RECORDS.filter(r => r.category === category).length}</span></label>`).join('')}</div>
+      <div class="select-block"><label class="section-label" for="manufacturer">Výrobce</label><select id="manufacturer"><option value="">Všichni výrobci</option>
+      ${manufacturers.map(m => `<option value="${esc(m)}" ${state.settings.manufacturer === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></div>
+      <div class="select-block"><label class="section-label" for="test-length">Délka testu</label><select id="test-length">
+      ${[['10', '10 letadel'], ['20', '20 letadel'], ['30', '30 letadel'], ['50', '50 letadel'], ['all', 'Všechny vybrané typy']].map(([v, label]) => `<option value="${v}" ${state.settings.length === v ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+      <div class="selection-count" aria-live="polite"><strong>${pool.length}</strong><span>${pool.length === 1 ? 'typ' : pool.length >= 2 && pool.length <= 4 ? 'typy' : 'typů'} ve tvém výběru</span></div>
+      <button class="primary full" data-action="start" ${!pool.length ? 'disabled' : ''}>${icon('play', 17)}Spustit test</button>
+      ${!pool.length ? '<p class="empty-selection">Vyber alespoň jednu kategorii.</p>' : `<p class="helper">Náhodné pořadí, bez opakování. V testu bude ${aircraftCount(state.settings.length === 'all' ? pool.length : Math.min(Number(state.settings.length), pool.length))}.</p>`}
+      </aside><section class="panel stage"><div class="stage-top"><span class="eyebrow">PŘIPRAVEN KE STARTU</span><span class="badge">5 údajů / letadlo</span></div>
+      <div class="runway" aria-hidden="true"><span class="crosshair x"></span><span class="crosshair y"></span><span class="aircraft-mark">${icon('plane', 72)}</span></div>
+      <h2 class="ready-title">Od názvu k výkonnostem.</h2><p class="ready-copy">Uvidíš výrobce a název letadla. Doplň údaje a zkontroluj odpověď. Chyby i prázdná pole se označí červeně a zobrazí se správná hodnota.</p>
+      <div class="field-preview" aria-label="Zkoušené údaje">${['ICAO', 'WTC', 'APC', 'TAS · kt', 'Ceiling · FL'].map(label => `<div><b>${label}</b><span>— —</span></div>`).join('')}</div>
+      <p class="welcome-field-note">Každá kolonka se počítá zvlášť. Čísla přesně podle tabulky.</p>
+      <div class="stage-bottom"><span>Na konci: debrief a opakování chyb.</span><span class="keyboard-hint"><kbd>Tab</kbd> další pole · <kbd>Enter</kbd> kontrola</span></div></section></div>`;
+  }
+  function questionView() {
+    const s = state.session;
+    const record = BY_ID.get(s.queue[s.index]);
+    const checked = s.phase === 'checked';
+    const result = checked ? s.results[s.index] : null;
+    const summary = summarize(s.results);
+    const correct = result ? result.fields.filter(f => f.correct).length : 0;
+    const elapsed = result ? result.responseMs : s.elapsedMs || 0;
+    return `<div class="session-layout"><section class="panel question-card" aria-label="Otázka">
+      <div class="question-top"><button class="back-link" data-action="setup">Pozastavit a nastavit</button><span class="question-count">LETADLO <strong>${s.index + 1}</strong> / ${s.queue.length}</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Vyhodnocená letadla" aria-valuenow="${s.results.length}" aria-valuemin="0" aria-valuemax="${s.queue.length}"><div class="progress-fill" style="width:${s.results.length / s.queue.length * 100}%"></div></div>
+      <div class="question-meta"><span class="badge">${esc(record.category)}</span><span class="eyebrow">${esc(maker(record))}</span><span class="question-time" id="question-time" style="margin-left:auto">${seconds(elapsed)}</span></div>
+      <h1 class="question-title" id="question-name">${esc(record.type)}</h1><p class="question-instruction">Doplň údaje pro tento typ letadla.</p>
+      <form id="answer-form" novalidate aria-labelledby="question-name" autocomplete="off"><div class="answer-grid">${FIELDS.map(field => {
+        const feedback = result?.fields.find(f => f.key === field.key);
+        return `<div class="answer-field ${feedback ? feedback.correct ? 'good' : 'bad' : ''}"><label class="answer-label" for="answer-${field.key}">${field.label}<small>${field.unit}</small></label>
+          <div class="input-wrap"><input id="answer-${field.key}" name="${field.key}" type="text" inputmode="${field.kind === 'number' ? 'numeric' : 'text'}" spellcheck="false" autocapitalize="characters" autocorrect="off" value="${esc(s.answers[field.key] || '')}" placeholder="${checked ? '—' : esc(field.placeholder)}" ${checked ? 'disabled' : ''} ${feedback ? `aria-describedby="result-${field.key}" aria-invalid="${!feedback.correct}"` : ''}>
+          ${feedback ? `<span class="input-status" aria-hidden="true">${feedback.correct ? '✓' : '×'}</span>` : ''}</div>
+          ${feedback ? `<div class="field-result" id="result-${field.key}">${feedback.correct ? 'Správně' : feedback.blank ? 'Nevyplněno' : 'Chybná odpověď'} · ${field.key === 'ceiling' ? 'FL ' : ''}${esc(feedback.expected)}${field.key === 'tas' ? ' kt' : ''}</div>` : ''}</div>`;
+      }).join('')}</div><div class="question-actions"><div class="feedback ${checked ? correct === 5 ? 'perfect' : 'error' : ''}" aria-live="polite">
+      ${checked ? `<strong>${correct === 5 ? 'Perfektně. 5 z 5.' : `${correct} z 5 správně.`}</strong><br><span>${correct === 5 ? 'Tohle letadlo máš v hlavě.' : 'Prohlédni si správné hodnoty pod políčky.'}</span>` : 'Prázdné pole se počítá jako chyba.'}</div>
+      <button id="${checked ? 'next-answer' : 'check-answer'}" class="primary" type="submit">${checked ? s.index + 1 === s.queue.length ? 'Zobrazit debrief' : 'Další letadlo' : `${icon('check', 18)}Zkontrolovat`}</button></div></form>
+      <p class="helper"><kbd>Tab</kbd> mezi poli · <kbd>Enter</kbd> ${checked ? 'další letadlo / debrief' : 'vyhodnotit odpověď'}</p></section>
+      <aside class="panel session-side"><div class="eyebrow">V TOMTO TESTU</div><div class="live-score">${summary.total ? `${summary.accuracy}%` : '—'}</div><p>úspěšnost všech kolonek</p><div class="side-divider"></div>
+      <div class="live-facts"><div class="live-fact"><span>Správné kolonky</span><strong>${summary.correct} / ${summary.total}</strong></div>
+      <div class="live-fact"><span>Bezchybná letadla</span><strong>${summary.perfect} / ${s.results.length}</strong></div>
+      <div class="live-fact"><span>Průměrný čas</span><strong>${summary.total ? seconds(summary.meanMs) : '—'}</strong></div></div>
+      <div class="side-divider"></div><div class="side-note">TAS zadávej v uzlech, dostup jako flight level (např. 390). Velikost písmen a mezery nehrají roli. Číselné hodnoty se hodnotí přesně.</div>
+      <button class="session-finish" data-action="finish">Ukončit a vyhodnotit test</button></aside></div>`;
+  }
+  function accuracyBars(summary) {
+    return `<div class="bar-rows">${summary.fields.map(field => {
+      const percent = field.total ? Math.round(field.correct / field.total * 100) : 0;
+      return `<div><div class="bar-row-head"><span>${field.label}</span><span>${field.correct} / ${field.total} · ${percent}%</span></div><div class="bar ${percent < 70 ? 'weak' : ''}" aria-label="${field.label}: ${percent} %"><span style="width:${percent}%"></span></div></div>`;
+    }).join('')}</div>`;
+  }
+  function statCards(summary, count) {
+    return `<div class="stat-grid"><div class="panel stat-card"><div class="stat-value">${summary.correct}<span class="muted"> / ${summary.total}</span></div><div class="stat-label">Správné kolonky</div></div>
+      <div class="panel stat-card"><div class="stat-value">${summary.perfect}<span class="muted"> / ${count}</span></div><div class="stat-label">Bezchybná letadla</div></div>
+      <div class="panel stat-card"><div class="stat-value">${count ? seconds(summary.meanMs) : '—'}</div><div class="stat-label">Průměr na letadlo</div></div>
+      <div class="panel stat-card"><div class="stat-value">${duration(summary.durationMs)}</div><div class="stat-label">Aktivní čas odpovědí</div></div></div>`;
+  }
+  function summaryView() {
+    const session = state.history.find(s => s.id === summaryId);
+    if (!session) return '<p class="notice">Tento test už v historii není.</p><button class="secondary" data-action="setup">Nový test</button>';
+    const summary = summarize(session.results);
+    const mistakes = session.results.filter(r => r.fields.some(f => !f.correct));
+    const weak = summary.fields.slice().sort((a, b) => a.correct - b.correct)[0];
+    return `<section class="summary-hero"><div><div class="eyebrow">DEBRIEF · ${session.complete ? 'DOKONČENO' : 'UKONČENO DŘÍVE'}</div><h1>${summary.accuracy === 100 ? 'Všechno na svém místě.' : 'Každý test tě posune.'}</h1><p class="helper">${esc(settingsLabel(session.settings))} · ${session.results.length} / ${aircraftCount(session.queue.length)}</p></div><div class="summary-score">${summary.accuracy}%</div></section>
+      ${statCards(summary, session.results.length)}<div class="summary-panels"><section class="panel summary-panel"><h2>Jak si vedou jednotlivé údaje</h2>${accuracyBars(summary)}</section>
+      <section class="panel summary-panel"><h2>${mistakes.length ? 'Víš, na čem zapracovat.' : 'Čistý průlet.'}</h2>
+      <p class="debrief-note">${mistakes.length ? `Chyba se objevila u <span class="debrief-highlight">${mistakes.length} z ${session.results.length} letadel</span>. Nejvíc prostoru ke zlepšení má <span class="debrief-highlight">${weak.label}</span> (${weak.correct} / ${weak.total}).` : 'Všech pět údajů jsi vyplnil správně u každého letadla. Zkus další výběr nebo kompletní mix.'}
+      ${summary.blanks ? `<br>Nevyplněných kolonek: <span class="debrief-highlight">${summary.blanks}</span>.` : ''}</p>
+      <div class="summary-buttons">${mistakes.length ? `<button class="primary" data-action="retry">${icon('reset', 18)}Zopakovat chybné typy (${mistakes.length})</button>` : ''}<button class="${mistakes.length ? 'secondary' : 'primary'}" data-action="setup">Nastavit nový test</button><button class="secondary" data-action="export-summary">${icon('download', 17)}Výsledky CSV</button></div>
+      <p class="helper">Čas zahrnuje vyplňování při otevřeném testu. Prohlížení řešení a pozastavení se nepočítá.</p></section></div>
+      ${mistakes.length ? `<section class="mistakes-section"><div class="mistakes-header"><h2>Chyby k procvičení</h2><span class="badge">kliknutím rozbalíš řešení</span></div><div class="mistake-list">${mistakes.map(result => {
+        const record = BY_ID.get(result.id);
+        const wrong = result.fields.filter(f => !f.correct);
+        return `<details class="mistake"><summary><strong>${esc(maker(record))} ${esc(record.type)}</strong><span>${wrong.length} / 5 chyb</span></summary><table><thead><tr><th>Údaj</th><th>Tvoje odpověď</th><th>Správně</th></tr></thead><tbody>${wrong.map(field => `<tr><td>${field.label}</td><td>${field.blank ? 'nevyplněno' : esc(field.raw)}</td><td>${field.key === 'ceiling' ? 'FL ' : ''}${esc(field.expected)}${field.key === 'tas' ? ' kt' : ''}</td></tr>`).join('')}</tbody></table></details>`;
+      }).join('')}</div></section>` : ''}`;
+  }
+  function statsView() {
+    const all = state.history.flatMap(s => s.results);
+    const summary = summarize(all);
+    return `<section class="hero"><div><div class="eyebrow">DLOUHODOBÝ PŘEHLED</div><h1>Tvůj trénink v číslech.</h1><p>Posledních 30 ukončených testů v tomto prohlížeči.</p></div><div class="summary-score">${summary.total ? summary.accuracy + '%' : '—'}</div></section>
+      ${statCards(summary, all.length)}${all.length ? `<div class="summary-panels"><section class="panel summary-panel"><h2>Úspěšnost podle údajů</h2>${accuracyBars(summary)}</section><section class="panel summary-panel"><h2>Každé opakování se počítá.</h2><p class="debrief-note">Ukončených testů: <span class="debrief-highlight">${state.history.length}</span>.<br>Procvičených různých typů: <span class="debrief-highlight">${new Set(all.map(r => r.id)).size} / ${RECORDS.length}</span>.<br>Chybných kolonek: <span class="debrief-highlight">${summary.total - summary.correct}</span>, z toho prázdných ${summary.blanks}.</p><div class="summary-buttons"><button class="primary" data-action="training">Pokračovat v tréninku</button><button class="secondary" data-action="export-history">${icon('download', 17)}Export CSV</button></div><p class="helper">Historie je uložená v tomto prohlížeči. Přesun na jinou adresu nebo zařízení ji nepřenese.</p></section></div>` : ''}
+      <div class="history-header"><h2>Historie testů</h2>${state.history.length ? '<button class="text-btn warning" data-action="clear-history">Smazat historii</button>' : ''}</div>
+      ${state.history.length ? `<div class="history-list">${state.history.map(session => {
+        const s = summarize(session.results);
+        return `<button class="history-row" data-action="open-summary" data-id="${esc(session.id)}"><span><strong>${esc(settingsLabel(session.settings))}</strong><small>${date(session.finishedAt)} · ${aircraftCount(session.results.length)}${session.complete ? '' : ' · ukončeno dříve'}</small></span><span class="history-score">${s.accuracy}%</span></button>`;
+      }).join('')}</div>` : '<div class="panel history-empty"><h2>Zatím čistý letový deník.</h2><p>Dokonči první test a najdeš tu jeho výsledky.</p><button class="primary" data-action="training" style="margin-top:22px">Spustit první trénink</button></div>'}`;
+  }
+  function render(focus = false) {
+    clock(true);
+    app.innerHTML = `<div class="shell">${header()}<main id="main">${screen === 'setup' ? setupView() : screen === 'question' && state.session ? questionView() : screen === 'summary' ? summaryView() : statsView()}</main>${footer()}</div>`;
+    if (screen === 'question' && state.session?.phase === 'answering' && !document.hidden) timerStarted = performance.now();
+    if (focus && screen === 'question') requestAnimationFrame(() => {
+      const target = document.getElementById(state.session?.phase === 'checked' ? 'next-answer' : 'answer-id');
+      target?.focus({ preventScroll: true });
+    });
+  }
+  function navigate(view, focus = false) {
+    clock(true); screen = view; persist(); render(focus); window.scrollTo(0, 0);
+  }
+  function archiveSession(complete) {
+    if (!state.session) return null;
+    clock(true);
+    const s = state.session;
+    if (s.results.length) {
+      const archived = { ...s, finishedAt: new Date().toISOString(), complete,
+        results: s.results.slice(), elapsedMs: 0 };
+      state.history = [archived, ...state.history.filter(h => h.id !== s.id)].slice(0, 30);
+      summaryId = s.id;
+    }
+    state.session = null;
+    return s.results.length ? summaryId : null;
+  }
+  function startSession(records, retry = false) {
+    if (!records.length) return;
+    archiveSession(false);
+    const requested = retry || state.settings.length === 'all' ? records.length : Number(state.settings.length);
+    const queue = shuffle(records).slice(0, Math.min(requested, records.length)).map(r => r.id);
+    state.session = { id: typeof crypto?.randomUUID === 'function' ? crypto.randomUUID() : `s${Date.now()}`,
+      settings: { ...state.settings, categories: state.settings.categories.slice(), retry },
+      startedAt: new Date().toISOString(), queue, index: 0, phase: 'answering', answers: {}, results: [], elapsedMs: 0 };
+    navigate('question', true);
+  }
+  function submitQuestion() {
+    const now = performance.now();
+    if (now - lastSubmit < 300 || !state.session) return;
+    lastSubmit = now;
+    const s = state.session;
+    if (s.phase === 'answering') {
+      clock(true);
+      const record = BY_ID.get(s.queue[s.index]);
+      s.results.push({ id: record.id, fields: grade(record, s.answers), responseMs: Math.round(s.elapsedMs || 0) });
+      s.phase = 'checked'; persist(); render(true);
+    } else if (s.index + 1 === s.queue.length) {
+      archiveSession(true); navigate('summary');
+    } else {
+      s.index++; s.phase = 'answering'; s.answers = {}; s.elapsedMs = 0; persist(); render(true);
+    }
+  }
+  function showSource() {
+    modal('O datech a hodnocení', `<p>Test obsahuje <strong>130 typů</strong>, jejichž ICAO buňka má v tvé tabulce šedé pozadí (#e0e0e0). Airliners: 58, Business jets: 24, General aviation: 36, Military: 12.</p>
+      <p>Hodnoty byly převzaty z <a href="${SOURCE.url}" target="_blank" rel="noopener noreferrer">tabulky AIRCRAFT</a> dne 29. 11. 2026. Test používá tento uložený výběr; změny tabulky se sem automaticky nepřenášejí.</p>
+      <p>Každá z pěti kolonek má jeden bod. Prázdná odpověď je chyba. Čísla se porovnávají přesně: TAS v kt, dostup jako FL (např. <strong>390</strong> nebo <strong>FL390</strong>). Písmena a mezery se nerozlišují. Zápis „450 kt“ je také přijat.</p>
+      <p>Statistiky a rozpracovaný test zůstávají v tomto prohlížeči. Bombardier Aerospace (Canada) je ve filtru sloučen s Bombardier.</p>`, null, true);
+  }
+  function modal(title, content, confirmAction = null, isHtml = false) {
+    document.querySelector('dialog')?.remove();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'dialog source-dialog';
+    dialog.setAttribute('aria-labelledby', 'dialog-title');
+    dialog.innerHTML = `<h2 id="dialog-title">${esc(title)}</h2>${isHtml ? content : `<p>${esc(content)}</p>`}<div class="dialog-actions"><button class="secondary" data-dialog-close>${confirmAction ? 'Zpět' : 'Rozumím'}</button>${confirmAction ? `<button class="danger-btn" data-dialog-confirm> Smazat historii</button>` : ''}</div>`;
+    document.body.appendChild(dialog);
+    dialog.querySelector('[data-dialog-close]').addEventListener('click', () => dialog.close());
+    if (confirmAction) dialog.querySelector('[data-dialog-confirm]').addEventListener('click', () => { confirmAction(); dialog.close(); });
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.showModal();
+  }
+  function exportCsv(sessions) {
+    const cells = [['Datum', 'Test', 'Výrobce', 'Letadlo', 'ICAO', 'Údaj', 'Odpověď', 'Správně', 'Výsledek', 'Čas letadla (s)']];
+    sessions.forEach(session => session.results.forEach(result => {
+      const record = BY_ID.get(result.id);
+      result.fields.forEach(field => cells.push([session.finishedAt, settingsLabel(session.settings), maker(record), record.type,
+        record.id, field.label, field.raw, field.expected, field.correct ? 'OK' : field.blank ? 'Nevyplněno' : 'Chyba', (result.responseMs / 1000).toFixed(1)]));
+    }));
+    const csv = '\ufeff' + cells.map(row => row.map(value => {
+      let text = String(value ?? '');
+      if (/^[=+@-]/.test(text)) text = "'" + text;
+      return '"' + text.replace(/"/g, '""') + '"';
+    }).join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'Aircraft_Lab_vysledky.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  app.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (!button || button.disabled) return;
+    const action = button.dataset.action;
+    if (action === 'setup') navigate('setup');
+    else if (action === 'training') navigate(state.session ? 'question' : 'setup', true);
+    else if (action === 'stats') navigate('stats');
+    else if (action === 'start') startSession(currentPool());
+    else if (action === 'resume') navigate('question', true);
+    else if (action === 'mix') { state.settings.categories = CATEGORIES.slice(); state.settings.manufacturer = ''; persist(); render(); }
+    else if (action === 'finish' || action === 'finish-draft') {
+      const id = archiveSession(false); navigate(id ? 'summary' : 'setup');
+    } else if (action === 'open-summary') { summaryId = button.dataset.id; navigate('summary'); }
+    else if (action === 'retry') {
+      const session = state.history.find(s => s.id === summaryId);
+      if (session) startSession([...new Set(session.results.filter(r => r.fields.some(f => !f.correct)).map(r => r.id))].map(id => BY_ID.get(id)), true);
+    } else if (action === 'source') showSource();
+    else if (action === 'export-summary') exportCsv(state.history.filter(s => s.id === summaryId));
+    else if (action === 'export-history') exportCsv(state.history);
+    else if (action === 'clear-history') modal('Smazat historii testů?', 'Uložené výsledky z tohoto prohlížeče se odstraní. Rozpracovaný test a nastavení zůstanou.', () => {
+      state.history = []; persist(); render(); toast('Historie testů byla smazána.');
+    });
+  });
+  app.addEventListener('change', event => {
+    const target = event.target;
+    if (target.name === 'category') {
+      state.settings.categories = [...app.querySelectorAll('input[name="category"]:checked')].map(input => input.value);
+      if (state.settings.manufacturer && !RECORDS.some(r => state.settings.categories.includes(r.category) && maker(r) === state.settings.manufacturer)) state.settings.manufacturer = '';
+      persist(); render();
+    } else if (target.id === 'manufacturer') { state.settings.manufacturer = target.value; persist(); render(); }
+    else if (target.id === 'test-length') { state.settings.length = target.value; persist(); render(); }
+  });
+  app.addEventListener('input', event => {
+    if (state.session?.phase === 'answering' && event.target.closest('#answer-form')) {
+      state.session.answers[event.target.name] = event.target.value; persist();
+    }
+  });
+  app.addEventListener('submit', event => {
+    if (event.target.matches('#answer-form')) { event.preventDefault(); submitQuestion(); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    clock(true); persist();
+    if (!document.hidden && screen === 'question' && state.session?.phase === 'answering') timerStarted = performance.now();
+  });
+  window.addEventListener('pagehide', () => { clock(true); persist(); });
+  let ticks = 0;
+  setInterval(() => {
+    if (timerStarted !== null && state.session) {
+      clock();
+      const timer = document.getElementById('question-time');
+      if (timer) timer.textContent = seconds(state.session.elapsedMs || 0);
+      if (++ticks % 3 === 0) persist();
+    }
+  }, 1000);
+  render();
+})();
+</script>
+</body>
+</html>
